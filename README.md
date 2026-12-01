@@ -16,7 +16,7 @@ A basic tss manager, based on Microsoft Speech API or espeak for others OS.
 ## Installation
 
 ```bash
-$ npm install simpletts
+$ bun add simpletts
 ```
 
 ### Espeak (if not SAPI)
@@ -154,7 +154,7 @@ tts.read("this is a test").then(() => { // is equal to { "text": "this is a test
 ## Tests
 
 ```bash
-$ npm run-script tests
+$ bun run tests
 ```
 
 ## License

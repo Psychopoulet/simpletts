@@ -6,7 +6,9 @@
 
     // locals
     const parseVoicesEspeak = require(join(__dirname, "..", "lib", "src", "parseVoicesEspeak.ts")).default;
+    const parseVoicesSAPI = require(join(__dirname, "..", "lib", "src", "parseVoicesSAPI.ts")).default;
     const readOptionsToEspeakArgs = require(join(__dirname, "..", "lib", "src", "readOptionsToEspeakArgs.ts")).default;
+    const readOptionsToSAPIArgs = require(join(__dirname, "..", "lib", "src", "readOptionsToSAPIArgs.ts")).default;
 
 // private
 
@@ -47,6 +49,76 @@ describe("parseVoicesEspeak", () => {
             "File": "en/en-us",
             "Other Languages": []
         });
+
+    });
+
+});
+
+describe("parseVoicesSAPI", () => {
+
+    it("should parse sapi voice columns", () => {
+
+        const voices = parseVoicesSAPI([
+            "Gender|Age|Name|Language|Vendor|Version",
+            "Female|Adult|Zira|409|Microsoft|11.0"
+        ]);
+
+        strictEqual(voices.length, 1);
+        deepStrictEqual(voices[0], {
+            "Gender": "Female",
+            "Age": "Adult",
+            "Name": "Zira",
+            "Language": "409",
+            "Vendor": "Microsoft",
+            "Version": "11.0"
+        });
+
+    });
+
+});
+
+describe("readOptionsToSAPIArgs", () => {
+
+    it("should format a voice name", () => {
+
+        const args = readOptionsToSAPIArgs({
+            "text": "test",
+            "volume": 40,
+            "speed": 50,
+            "voice": "zira"
+        });
+
+        deepStrictEqual(args, [
+            "-v",
+            "40",
+            "-r",
+            "0",
+            "-voice",
+            "zira"
+        ]);
+
+    });
+
+    it("should format a voice object", () => {
+
+        const args = readOptionsToSAPIArgs({
+            "text": "test",
+            "volume": 100,
+            "speed": 0,
+            "voice": {
+                "gender": "female",
+                "name": "zira"
+            }
+        });
+
+        deepStrictEqual(args, [
+            "-v",
+            "100",
+            "-r",
+            "-10",
+            "-voice",
+            "zira"
+        ]);
 
     });
 
