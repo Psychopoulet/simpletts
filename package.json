@@ -52,7 +52,7 @@
     "/lib"
   ],
   "engines": {
-    "node": ">=24.22.2"
+    "node": ">=24.23.0"
   },
 
   "dependencies": {},
