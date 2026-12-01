@@ -1,0 +1,5 @@
+[test]
+timeout = 10000
+preload = ["./test/register.js", "./test/preload.js"]
+coverageThreshold = { lines = 0.84, functions = 0.81 }
+coveragePathIgnorePatterns = ["**/Descriptor.ts", "**/test/**"]

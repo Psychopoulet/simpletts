@@ -7,10 +7,6 @@
     // locals
     const SimpleTTS = require(join(__dirname, "..", "lib", "src", "main.cts"));
 
-// consts
-
-    const MAX_TIMEOUT = 10000;
-
 // tests
 
 describe("read", () => {
@@ -117,7 +113,7 @@ describe("read", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should play a text with options", () => {
 
@@ -151,7 +147,7 @@ describe("read", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should play a text with voice name option", () => {
 
@@ -174,7 +170,7 @@ describe("read", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should play a text with too low volume & speed", () => {
 
@@ -201,7 +197,7 @@ describe("read", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should play a text with too high volume & speed", () => {
 
@@ -228,7 +224,7 @@ describe("read", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should play multiple reads", (done) => {
 
@@ -264,7 +260,7 @@ describe("read", () => {
 
         }, 200);
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should test force espeak", () => {
 
@@ -283,7 +279,7 @@ describe("read", () => {
 
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
     it("should play a text with voice name option", () => {
 
@@ -294,6 +290,6 @@ describe("read", () => {
             (0, console).log(err); return Promise.reject(err);
         });
 
-    }).timeout(MAX_TIMEOUT);
+    });
 
 });
