@@ -35,8 +35,7 @@
     "check-node-engine": "bunx check-node-engine",
     "check-requires": "bunx used-deps-analyzer ./package.json ./lib/src --no-dev",
     "check-updates": "bunx check-version-modules --no-fail-at-major --fail-at-minor --fail-at-patch",
-    "unit-tests": "bun test --isolate --conditions=require --coverage --timeout 10000",
-    "unit-tests-local": "bun test --isolate --conditions=require --coverage --coverage-reporter=text --timeout 10000",
+    "unit-tests": "bun test --conditions=require --coverage --coverage-reporter=text --coverage-reporter=lcov",
 
     "tests": "bun run lint && bun run check-node-engine && bun run check-requires && bun run check-updates && bun run build && bun run unit-tests"
 
