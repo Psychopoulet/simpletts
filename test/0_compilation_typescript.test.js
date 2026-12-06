@@ -9,7 +9,7 @@
 
 describe("compilation typescript", () => {
 
-    after(() => {
+    afterAll(() => {
         return unlink(join(__dirname, "typescript", "compilation.js"));
     });
 
